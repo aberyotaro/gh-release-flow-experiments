@@ -1,0 +1,13 @@
+name: par
+on: workflow_dispatch
+jobs:
+  left:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo left
+  right:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo right

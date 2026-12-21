@@ -1,0 +1,20 @@
+name: ci-if
+on: pull_request
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      src: ${{ steps.diff.outputs.src }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          if git diff --name-only origin/${{ github.base_ref }}...HEAD | grep -q '^src/'; then echo src=true >> "$GITHUB_OUTPUT"; else echo src=false >> "$GITHUB_OUTPUT"; fi
+  ci-if:
+    needs: changes
+    if: needs.changes.outputs.src == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo test
